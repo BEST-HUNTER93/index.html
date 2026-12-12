@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>نظام إدارة المهام الميدانية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f172a;
+      --primary-light: #1e293b;
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --success: #16a34a;
+      --warning: #d97706;
+      --danger: #dc2626;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .app-header h1 {
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .app-header .sub {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-logout {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 7px 11px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sound {
+      background: rgba(22, 163, 74, 0.25);
+      color: #bbf7d0;
+      border: 1px solid rgba(134, 239, 172, 0.45);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .btn-sound.muted {
+      background: rgba(220, 38, 38, 0.25);
+      color: #fecaca;
+      border-color: rgba(252, 165, 165, 0.45);
+    }
+
+    /* Live Alert Banner */
+    .new-alert-bar {
+      background: #fef3c7;
+      border: 1.5px solid #f59e0b;
+      color: #92400e;
+      padding: 11px 14px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Login Screen */
+    .login-wrapper {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: linear-gradient(160deg, #0f172a 0%, #1e293b 60%, #0284c7 100%);
+    }
+
+    .login-box {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      border-radius: 20px;
+      padding: 26px 22px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+    }
+
+    .login-logo {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .login-logo h2 {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .login-logo p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #f1f5f9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .role-tab {
+      border: none;
+      background: transparent;
+      padding: 10px;
+      border-radius: 9px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .role-tab.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    /* Form Elements */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    input[type="url"],
+    select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      font-size: 0.98rem;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .ltr-input {
+      direction: ltr;
+      text-align: left;
+      font-family: monospace, 'Tajawal', sans-serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+
+    .hint-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Symbol Quick Bar */
+    .symbol-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .sym-btn {
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      color: #0f172a;
+      font-weight: 800;
+      font-family: monospace;
+      font-size: 0.95rem;
+      padding: 5px 11px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .sym-btn:active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 11px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-dark { background: var(--primary); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 6px 11px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* Photo Upload & Previews */
+    .photo-upload-box {
+      border: 2px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 16px;
+      text-align: center;
+      background: #f8fafc;
+      cursor: pointer;
+    }
+
+    .photo-upload-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(82px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .preview-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 82px;
+      border: 1px solid var(--border);
+    }
+
+    .preview-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .preview-item .remove-img {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      background: rgba(220, 38, 38, 0.9);
+      color: #fff;
+      border: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      font-size: 0.75rem;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Task Item Card */
+    .task-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-right: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 13px;
+      margin-bottom: 12px;
+    }
+
+    .task-item.type-zera { border-right-color: var(--success); }
+    .task-item.type-obstacle { border-right-color: var(--danger); }
+    .task-item.fresh-task {
+      background: #fffbeb;
+      border-color: #f59e0b;
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 8px;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-blue { background: #e0f2fe; color: #0369a1; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-red { background: #fee2e2; color: #b91c1c; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+
+    .task-codes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: #fff;
+      padding: 9px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 8px;
+    }
+
+    .code-box span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .code-box strong {
+      display: block;
+      font-size: 0.95rem;
+      direction: ltr;
+      text-align: right;
+      word-break: break-all;
+      color: var(--primary);
+    }
+
+    /* Admin Navigation Tabs */
+    .admin-nav {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .admin-nav button {
+      padding: 10px 6px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .admin-nav button.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Date Strip */
+    .date-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: #f8fafc;
+      padding: 10px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+    }
+
+    .date-bar input[type="date"] {
+      width: auto;
+      flex: 1;
+      padding: 7px 10px;
+      font-weight: 700;
+    }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+    }
+
+    .stat-card .num {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-card .lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Employee Card in Admin */
+    .emp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 11px;
+      margin-bottom: 10px;
+      background: #f8fafc;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .emp-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Modal for Image Zoom */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.92);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal img {
+      max-width: 100%;
+      max-height: 80vh;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+
+    .modal-close {
+      margin-top: 14px;
+      background: #fff;
+      color: #0f172a;
+      border: none;
+      padding: 10px 24px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      z-index: 200;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= 1. شاشة تسجيل الدخول ================= -->
+  <section id="loginView" class="login-wrapper">
+    <div class="login-box">
+      <div class="login-logo">
+        <h2>المهام الميدانية</h2>
+        <p>بوابة تسجيل ومتابعة المهام اليومية</p>
+      </div>
+
+      <div class="role-tabs">
+        <button type="button" id="tabEmpLogin" class="role-tab active" onclick="switchLoginRole('employee')">دخول الموظف</button>
+        <button type="button" id="tabAdminLogin" class="role-tab" onclick="switchLoginRole('admin')">دخول الإدارة (أدمن)</button>
+      </div>
+
+      <form id="employeeLoginForm" onsubmit="handleEmployeeLogin(event)">
+        <div class="form-group">
+          <label>رقم الهوية / الإقامة</label>
+          <input type="text" id="loginEmpId" class="ltr-input" inputmode="numeric" placeholder="أدخل رقم الهوية" required />
+        </div>
+        <div class="form-group">
+          <label>كلمة المرور</label>
+          <input type="password" id="loginEmpPass" class="ltr-input" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary">تسجيل الدخول</button>
+      </form>
+
+      <form id="adminLoginForm" class="hidden" onsubmit="handleAdminLogin(event)">
+        <div class="form-group">
+          <label>اسم المستخدم</label>
+          <input type="text" id="loginAdminUser" class="ltr-input" value="admin" placeholder="admin" required />
+        </div>
+        <div class="form-group">
+          <label>كلمة مرور الإدارة</label>
+          <input type="password" id="loginAdminPass" class="ltr-input" value="admin1234" placeholder="أدخل كلمة مرور الأدمن" required />
+        </div>
+        <div class="hint-box">
+          <span>الافتراضي: <b>admin</b> / <b>admin1234</b></span>
+          <button type="button" class="btn btn-outline btn-sm" onclick="fillDefaultAdminCredentials()">تعبئة تلقائية</button>
+        </div>
+        <button type="submit" class="btn btn-dark">دخول لوحة التحكم</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= 2. صفحة الموظف (صلاحيات مقيدة) ================= -->
+  <section id="employeeView" class="hidden">
+    <header class="app-header">
+      <div>
+        <h1 id="empHeaderName">مرحباً</h1>
+        <div class="sub" id="empHeaderMeta">رقم الهوية: - | المدينة: -</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-logout" onclick="logout()">خروج</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div class="card">
+        <div class="card-title">
+          <span>تسجيل مهمة جديدة (اليوم)</span>
+          <span class="badge badge-blue" id="empTodayBadge"></span>
+        </div>
+
+        <form id="empTaskForm" onsubmit="handleAddTaskByEmployee(event)">
+          <div class="form-group">
+            <label>نوع المهمة</label>
+            <select id="empTaskType" required>
+              <option value="تقني">تقني</option>
+              <option value="زيرا">زيرا</option>
+              <option value="عائق">عائق</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>رقم المهمة (يدعم الأرقام والرموز)</label>
+            <input type="text" id="empTaskNumber" class="ltr-input" placeholder="مثال: TSK-2026/01_A" required />
+            <div class="symbol-bar">
+              <button type="button" class="sym-btn" onclick="insertSymbol('empTaskNumber', '-')">-</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empTaskNumber', '/')">/</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empTaskNumber', '_')">_</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empTaskNumber', '#')">#</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empTaskNumber', '*')">*</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empTaskNumber', '@')">@</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empTaskNumber', '+')">+</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>رقم الاشتراك (يدعم الأرقام والرموز)</label>
+            <input type="text" id="empSubNumber" class="ltr-input" placeholder="مثال: SUB#984-12/B" required />
+            <div class="symbol-bar">
+              <button type="button" class="sym-btn" onclick="insertSymbol('empSubNumber', '-')">-</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empSubNumber', '/')">/</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empSubNumber', '_')">_</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empSubNumber', '#')">#</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empSubNumber', '*')">*</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empSubNumber', '@')">@</button>
+              <button type="button" class="sym-btn" onclick="insertSymbol('empSubNumber', '+')">+</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>إرفاق صور الموقع / العداد / الإنجاز</label>
+            <div class="photo-upload-box" onclick="document.getElementById('empPhotoInput').click()">
+              <p>اضغط هنا لالتقاط صورة بالكاميرا أو اختيار صور من الاستوديو</p>
+              <input type="file" id="empPhotoInput" accept="image/*" multiple class="hidden" onchange="handleImageSelect(event)" />
+            </div>
+            <div id="empPreviewGrid" class="preview-grid"></div>
+          </div>
+
+          <button type="submit" id="empSubmitBtn" class="btn btn-success">حفظ وإرسال المهمة للأدمن</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>مهامي المسجلة اليوم</span>
+          <span class="badge badge-green" id="empTodayCount">0 مهام</span>
+        </div>
+        <div id="empTodayTasksList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. صفحة الأدمن (تحكم كامل) ================= -->
+  <section id="adminView" class="hidden">
+    <header class="app-header">
+      <div>
+        <h1 id="adminHeaderTitle">لوحة تحكم الإدارة (admin)</h1>
+        <div class="sub" id="adminSyncStatus">إدارة الموظفين ومتابعة المهام اليومية (نظام 12 ساعة)</div>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="soundToggleBtn" class="btn-sound" onclick="toggleSoundAlert()">الصوت: مفعل</button>
+        <button type="button" class="btn-logout" onclick="logout()">خروج</button>
+      </div>
+    </header>
+
+    <div class="container">
+      <div id="newTasksAlertBar" class="new-alert-bar hidden">
+        <span id="newTasksAlertText">وصلتك 0 مهام جديدة الآن</span>
+        <button type="button" class="btn btn-dark btn-sm" onclick="acknowledgeNewTasks()">تصفير العداد</button>
+      </div>
+
+      <div class="admin-nav">
+        <button type="button" id="navTasksBtn" class="active" onclick="switchAdminTab('tasks')">سجل المهام اليومي</button>
+        <button type="button" id="navEmpsBtn" onclick="switchAdminTab('employees')">إدارة الموظفين</button>
+        <button type="button" id="navSettingsBtn" onclick="switchAdminTab('settings')">الإعدادات والربط</button>
+      </div>
+
+      <!-- تبويب 1: سجل المهام اليومي -->
+      <div id="adminTasksTab">
+        <div class="card">
+          <div class="date-bar">
+            <button type="button" class="btn btn-outline btn-sm" onclick="changeAdminDate(-1)">اليوم السابق</button>
+            <input type="date" id="adminDatePicker" onchange="renderAdminTasks()" />
+            <button type="button" class="btn btn-outline btn-sm" onclick="changeAdminDate(1)">اليوم التالي</button>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="num" id="statTotalTasks">0</div>
+              <div class="lbl">مهام اليوم</div>
+            </div>
+            <div class="stat-card">
+              <div class="num" id="statActiveEmps">0</div>
+              <div class="lbl">موظفين أنجزوا</div>
+            </div>
+            <div class="stat-card">
+              <div class="num" id="statNewIncoming">0</div>
+              <div class="lbl">مهام جديدة واصلة</div>
+            </div>
+          </div>
+
+          <div class="form-group" style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+            <select id="adminFilterEmp" onchange="renderAdminTasks()">
+              <option value="ALL">جميع الموظفين</option>
+            </select>
+            <select id="adminFilterType" onchange="renderAdminTasks()">
+              <option value="ALL">جميع الأنواع</option>
+              <option value="تقني">تقني</option>
+              <option value="زيرا">زيرا</option>
+              <option value="عائق">عائق</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <input type="text" id="adminSearchInput" placeholder="بحث برقم المهمة أو الاشتراك أو المدينة..." oninput="renderAdminTasks()" />
+          </div>
+
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-bottom:14px;">
+            <button type="button" class="btn btn-success btn-sm" style="width:100%" onclick="exportDayToExcel()">تصدير Excel كامل</button>
+            <button type="button" class="btn btn-primary btn-sm" style="width:100%" onclick="copyWhatsAppSummary()">نسخ ملخص واتساب</button>
+          </div>
+
+          <div id="adminTasksList"></div>
+        </div>
+      </div>
+
+      <!-- تبويب 2: إدارة الموظفين -->
+      <div id="adminEmployeesTab" class="hidden">
+        <div class="card">
+          <div class="card-title">
+            <span id="empFormTitle">إضافة موظف ميدان جديد</span>
+          </div>
+          <form id="adminEmpForm" onsubmit="handleSaveEmployee(event)">
+            <input type="hidden" id="editEmpOriginalId" />
+            <div class="form-group">
+              <label>اسم الموظف الكامل</label>
+              <input type="text" id="newEmpName" placeholder="مثال: محمد أحمد العتيبي" required />
+            </div>
+            <div class="form-group">
+              <label>رقم الهوية / الإقامة (يستخدم لتسجيل الدخول)</label>
+              <input type="text" id="newEmpId" class="ltr-input" inputmode="numeric" placeholder="مثال: 1098765432" required />
+            </div>
+            <div class="form-group">
+              <label>كلمة المرور المخصصة للموظف</label>
+              <input type="text" id="newEmpPass" class="ltr-input" placeholder="مثال: 123456" required />
+            </div>
+            <div class="form-group">
+              <label>المدينة</label>
+              <input type="text" id="newEmpCity" placeholder="مثال: مكة المكرمة" required />
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="submit" class="btn btn-primary" id="saveEmpBtn">حفظ بيانات الموظف</button>
+              <button type="button" class="btn btn-outline hidden" id="cancelEditEmpBtn" onclick="resetEmpForm()">إلغاء</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>قائمة الموظفين المسجلين</span>
+            <span class="badge badge-blue" id="totalEmpsBadge">0 موظفين</span>
+          </div>
+          <div id="adminEmployeesList"></div>
+        </div>
+      </div>
+
+      <!-- تبويب 3: الإعدادات والربط السحابي والنسخ الاحتياطي -->
+      <div id="adminSettingsTab" class="hidden">
+        <div class="card">
+          <div class="card-title">الإرسال الفوري للأدمن (Firebase Realtime Database)</div>
+          <p style="font-size:0.84rem; color:var(--muted); margin-bottom:10px;">
+            أدخل رابط قاعدة بيانات Firebase Realtime Database لتصل مهام الموظفين والموظفون إلى شاشة الأدمن مباشرة في نفس اللحظة عبر الإنترنت.
+          </p>
+          <form onsubmit="handleSaveCloudUrl(event)">
+            <div class="form-group">
+              <label>رابط قاعدة البيانات (Database URL)</label>
+              <input type="url" id="cloudDbUrlInput" class="ltr-input" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+            </div>
+            <button type="submit" class="btn btn-primary">حفظ وتفعيل المزامنة الفورية</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">بيانات دخول الأدمن</div>
+          <form onsubmit="handleChangeAdminCredentials(event)">
+            <div class="form-group">
+              <label>اسم مستخدم الأدمن</label>
+              <input type="text" id="newAdminUserInput" class="ltr-input" placeholder="admin" required />
+            </div>
+            <div class="form-group">
+              <label>كلمة المرور الجديدة للإدارة</label>
+              <input type="text" id="newAdminPassInput" class="ltr-input" placeholder="أدخل كلمة مرور قوية" required />
+            </div>
+            <button type="submit" class="btn btn-dark">تحديث بيانات الدخول</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">النسخ الاحتياطي ونقل البيانات</div>
+          <p style="font-size:0.85rem; color:var(--muted); margin-bottom:12px;">
+            يمكنك تصدير نسخة احتياطية كاملة (الموظفين + المهام + الصور) أو استعادتها في أي وقت.
+          </p>
+          <div style="display:grid; gap:10px;">
+            <button type="button" class="btn btn-primary" onclick="exportBackupJSON()">تصدير نسخة احتياطية شاملة (JSON)</button>
+            <button type="button" class="btn btn-outline" onclick="document.getElementById('importBackupInput').click()">استيراد نسخة احتياطية من ملف</button>
+            <input type="file" id="importBackupInput" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- نافذة تكبير الصور -->
+  <div id="imageModal" class="modal hidden" onclick="closeImageModal()">
+    <img id="modalImg" src="" alt="معاينة الصورة" />
+    <button type="button" class="modal-close" onclick="closeImageModal()">إغلاق المعاينة</button>
+  </div>
+
+  <!-- إشعار عائم -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const DEFAULT_CLOUD_DB_URL = '';
+
+    const STORAGE_KEYS = {
+      ADMIN_USER: 'ft_admin_user_v1',
+      ADMIN_PASS: 'ft_admin_pass_v1',
+      EMPLOYEES: 'ft_employees_v1',
+      TASKS: 'ft_tasks_v1',
+      SESSION: 'ft_session_v1',
+      CLOUD_URL: 'ft_cloud_db_url_v1',
+      SOUND_ENABLED: 'ft_sound_enabled_v1'
+    };
+
+    let currentTempPhotos = [];
+    let liveSyncTimer = null;
+    let knownTaskIds = new Set();
+    let freshIncomingTaskIds = new Set();
+    let isFirstAdminLoad = true;
+    let audioCtx = null;
+
+    function safeGetStorage(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, val) {
+      try {
+        localStorage.setItem(key, val);
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function safeRemoveStorage(key) {
+      try {
+        localStorage.removeItem(key);
+      } catch {}
+    }
+
+    function isSoundEnabled() {
+      const val = safeGetStorage(STORAGE_KEYS.SOUND_ENABLED);
+      return val === null ? true : val === 'true';
+    }
+
+    function toggleSoundAlert() {
+      const next = !isSoundEnabled();
+      safeSetStorage(STORAGE_KEYS.SOUND_ENABLED, String(next));
+      updateSoundButtonUI();
+      if (next) playAlertTone();
+      showToast(next ? 'تم تفعيل التنبيه الصوتي' : 'تم كتم التنبيه الصوتي');
+    }
+
+    function updateSoundButtonUI() {
+      const btn = document.getElementById('soundToggleBtn');
+      if (!btn) return;
+      const enabled = isSoundEnabled();
+      btn.textContent = enabled ? 'الصوت: مفعل' : 'الصوت: مكتوم';
+      btn.classList.toggle('muted', !enabled);
+    }
+
+    function playAlertTone() {
+      if (!isSoundEnabled()) return;
+      try {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+        if (!audioCtx) audioCtx = new AudioContextClass();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const notes = [659.25, 880];
+        notes.forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.22, now + i * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.24);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.25);
+        });
+      } catch {}
+    }
+
+    function getCloudDbUrl() {
+      const customUrl = (safeGetStorage(STORAGE_KEYS.CLOUD_URL) || '').trim();
+      const base = customUrl || DEFAULT_CLOUD_DB_URL.trim();
+      return base.replace(/\/+$/, '');
+    }
+
+    function getAdminUser() {
+      return (safeGetStorage(STORAGE_KEYS.ADMIN_USER) || 'admin').trim();
+    }
+
+    function getAdminPass() {
+      return (safeGetStorage(STORAGE_KEYS.ADMIN_PASS) || 'admin1234').trim();
+    }
+
+    function fillDefaultAdminCredentials() {
+      document.getElementById('loginAdminUser').value = 'admin';
+      document.getElementById('loginAdminPass').value = 'admin1234';
+      showToast('تمت تعبئة بيانات الأدمن الافتراضية');
+    }
+
+    function getEmployees() {
+      try {
+        const parsed = JSON.parse(safeGetStorage(STORAGE_KEYS.EMPLOYEES) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveEmployeesLocal(list) {
+      safeSetStorage(STORAGE_KEYS.EMPLOYEES, JSON.stringify(list));
+    }
+
+    function getTasks() {
+      try {
+        const parsed = JSON.parse(safeGetStorage(STORAGE_KEYS.TASKS) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveTasksLocal(list) {
+      const ok = safeSetStorage(STORAGE_KEYS.TASKS, JSON.stringify(list));
+      if (!ok) {
+        alert('مساحة التخزين المحلية ممتلئة! يرجى تصدير نسخة احتياطية وحذف المهام القديمة.');
+      }
+      return ok;
+    }
+
+    async function cloudPush(path, payload) {
+      const dbUrl = getCloudDbUrl();
+      if (!dbUrl) return false;
+      try {
+        const res = await fetch(`${dbUrl}/${path}.json`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        return res.ok;
+      } catch {
+        return false;
+      }
+    }
+
+    async function cloudPullAll(detectNewForAdmin = false) {
+      const dbUrl = getCloudDbUrl();
+      if (!dbUrl) return false;
+      try {
+        const [tasksRes, empsRes] = await Promise.all([
+          fetch(`${dbUrl}/tasks.json`),
+          fetch(`${dbUrl}/employees.json`)
+        ]);
+        if (tasksRes.ok) {
+          const rawTasks = await tasksRes.json();
+          const list = rawTasks
+            ? Object.values(rawTasks).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0))
+            : [];
+
+          if (detectNewForAdmin && !isFirstAdminLoad) {
+            let newlyArrivedCount = 0;
+            list.forEach(t => {
+              if (!knownTaskIds.has(t.id)) {
+                knownTaskIds.add(t.id);
+                freshIncomingTaskIds.add(t.id);
+                newlyArrivedCount++;
+              }
+            });
+            if (newlyArrivedCount > 0) {
+              playAlertTone();
+              updateNewTasksAlertUI();
+              showToast(`وصلتك ${newlyArrivedCount} مهمة جديدة الآن`);
+            }
+          } else {
+            knownTaskIds = new Set(list.map(t => t.id));
+            isFirstAdminLoad = false;
+          }
+
+          saveTasksLocal(list);
+        }
+        if (empsRes.ok) {
+          const rawEmps = await empsRes.json();
+          const empList = rawEmps ? Object.values(rawEmps) : [];
+          if (empList.length > 0) {
+            saveEmployeesLocal(empList);
+          }
+        }
+        return true;
+      } catch {
+        return false;
+      }
+    }
+
+    function updateNewTasksAlertUI() {
+      const count = freshIncomingTaskIds.size;
+      const bar = document.getElementById('newTasksAlertBar');
+      const txt = document.getElementById('newTasksAlertText');
+      const statEl = document.getElementById('statNewIncoming');
+      if (statEl) statEl.textContent = count;
+
+      if (bar && txt) {
+        if (count > 0) {
+          txt.textContent = `تنبيه فوري: وصلتك ${count} ${count === 1 ? 'مهمة جديدة' : 'مهام جديدة'} من الميدان`;
+          bar.classList.remove('hidden');
+        } else {
+          bar.classList.add('hidden');
+        }
+      }
+    }
+
+    function acknowledgeNewTasks() {
+      freshIncomingTaskIds.clear();
+      updateNewTasksAlertUI();
+      renderAdminTasks();
+    }
+
+    function startLiveSync() {
+      stopLiveSync();
+      if (!getCloudDbUrl()) return;
+      liveSyncTimer = setInterval(async () => {
+        const sessionRaw = safeGetStorage(STORAGE_KEYS.SESSION);
+        if (!sessionRaw) return;
+        let session = null;
+        try { session = JSON.parse(sessionRaw); } catch { return; }
+        const isAdminOpen = session.role === 'admin' && !document.getElementById('adminView').classList.contains('hidden');
+        const synced = await cloudPullAll(isAdminOpen);
+        if (!synced) return;
+
+        if (isAdminOpen) {
+          renderAdminTasks();
+          renderAdminEmployees();
+        } else if (session.role === 'employee' && !document.getElementById('employeeView').classList.contains('hidden')) {
+          renderEmployeeTodayTasks(session.empId);
+        }
+      }, 3000);
+    }
+
+    function stopLiveSync() {
+      if (liveSyncTimer) {
+        clearInterval(liveSyncTimer);
+        liveSyncTimer = null;
+      }
+    }
+
+    function getTodayISO() {
+      const now = new Date();
+      const offset = now.getTimezoneOffset() * 60000;
+      return new Date(now - offset).toISOString().split('T')[0];
+    }
+
+    function formatTime12Hour(dateObj = new Date()) {
+      let hours = dateObj.getHours();
+      const minutes = String(dateObj.getMinutes()).padStart(2, '0');
+      const period = hours >= 12 ? 'م' : 'ص';
+      hours = hours % 12;
+      if (hours === 0) hours = 12;
+      return `${hours}:${minutes} ${period}`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      if (!t) return;
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+    function switchLoginRole(role) {
+      document.getElementById('tabEmpLogin').classList.toggle('active', role === 'employee');
+      document.getElementById('tabAdminLogin').classList.toggle('active', role === 'admin');
+      document.getElementById('employeeLoginForm').classList.toggle('hidden', role !== 'employee');
+      document.getElementById('adminLoginForm').classList.toggle('hidden', role !== 'admin');
+      if (role === 'admin') {
+        const uInput = document.getElementById('loginAdminUser');
+        const pInput = document.getElementById('loginAdminPass');
+        if (!uInput.value.trim()) uInput.value = getAdminUser();
+        if (!pInput.value.trim()) pInput.value = getAdminPass();
+      }
+    }
+
+    async function handleEmployeeLogin(e) {
+      e.preventDefault();
+      if (getCloudDbUrl()) await cloudPullAll(false);
+
+      const id = document.getElementById('loginEmpId').value.trim();
+      const pass = document.getElementById('loginEmpPass').value.trim();
+      const emp = getEmployees().find(x => x.id === id && x.password === pass);
+
+      if (!emp) {
+        showToast('رقم الهوية أو كلمة المرور غير صحيحة');
+        return;
+      }
+      if (emp.active === false) {
+        showToast('تم إيقاف حسابك من قبل الإدارة');
+        return;
+      }
+
+      safeSetStorage(STORAGE_KEYS.SESSION, JSON.stringify({ role: 'employee', empId: emp.id }));
+      initApp();
+    }
+
+    function openAdminPanelDirectly(userName = getAdminUser()) {
+      safeSetStorage(STORAGE_KEYS.SESSION, JSON.stringify({ role: 'admin', adminUser: userName }));
+      knownTaskIds = new Set(getTasks().map(t => t.id));
+      isFirstAdminLoad = false;
+      document.getElementById('employeeView').classList.add('hidden');
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('adminView').classList.remove('hidden');
+      setupAdminDashboard();
+      if (getCloudDbUrl()) {
+        cloudPullAll(false).then(() => {
+          renderAdminTasks();
+          renderAdminEmployees();
+          startLiveSync();
+        });
+      }
+    }
+
+    async function handleAdminLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('loginAdminUser').value.trim().toLowerCase();
+      const pass = document.getElementById('loginAdminPass').value.trim();
+      const expectedUser = getAdminUser().toLowerCase();
+      const expectedPass = getAdminPass();
+
+      if (user !== expectedUser || pass !== expectedPass) {
+        showToast('اسم المستخدم أو كلمة مرور الإدارة غير صحيحة');
+        return;
+      }
+
+      openAdminPanelDirectly(getAdminUser());
+      showToast('تم الدخول إلى صفحة الأدمن بنجاح');
+    }
+
+    function logout() {
+      stopLiveSync();
+      isFirstAdminLoad = true;
+      freshIncomingTaskIds.clear();
+      safeRemoveStorage(STORAGE_KEYS.SESSION);
+      currentTempPhotos = [];
+      document.getElementById('loginEmpId').value = '';
+      document.getElementById('loginEmpPass').value = '';
+      document.getElementById('loginAdminUser').value = getAdminUser();
+      document.getElementById('loginAdminPass').value = getAdminPass();
+      showLoginScreen();
+    }
+
+    function showLoginScreen() {
+      document.getElementById('employeeView').classList.add('hidden');
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    }
+
+    async function initApp() {
+      try {
+        const sessionRaw = safeGetStorage(STORAGE_KEYS.SESSION);
+        const loginView = document.getElementById('loginView');
+        const empView = document.getElementById('employeeView');
+        const adminView = document.getElementById('adminView');
+
+        empView.classList.add('hidden');
+        adminView.classList.add('hidden');
+        loginView.classList.add('hidden');
+
+        if (!sessionRaw) {
+          document.getElementById('loginAdminUser').value = getAdminUser();
+          document.getElementById('loginAdminPass').value = getAdminPass();
+          loginView.classList.remove('hidden');
+          return;
+        }
+
+        let session = null;
+        try {
+          session = JSON.parse(sessionRaw);
+        } catch {
+          safeRemoveStorage(STORAGE_KEYS.SESSION);
+          loginView.classList.remove('hidden');
+          return;
+        }
+
+        if (getCloudDbUrl()) {
+          await cloudPullAll(false);
+          startLiveSync();
+        }
+
+        if (session && session.role === 'employee') {
+          const emp = getEmployees().find(x => x.id === session.empId);
+          if (!emp || emp.active === false) {
+            logout();
+            return;
+          }
+          empView.classList.remove('hidden');
+          setupEmployeeDashboard(emp);
+        } else if (session && session.role === 'admin') {
+          knownTaskIds = new Set(getTasks().map(t => t.id));
+          isFirstAdminLoad = false;
+          adminView.classList.remove('hidden');
+          setupAdminDashboard();
+        } else {
+          loginView.classList.remove('hidden');
+        }
+      } catch {
+        showLoginScreen();
+      }
+    }
+
+    function setupEmployeeDashboard(emp) {
+      const today = getTodayISO();
+      document.getElementById('empHeaderName').textContent = emp.name;
+      document.getElementById('empHeaderMeta').textContent = `الهوية: ${emp.id}${emp.city ? ' | المدينة: ' + emp.city : ''}`;
+      document.getElementById('empTodayBadge').textContent = today;
+      currentTempPhotos = [];
+      renderTempPreviews();
+      renderEmployeeTodayTasks(emp.id);
+    }
+
+    function insertSymbol(inputId, symbol) {
+      const input = document.getElementById(inputId);
+      const start = input.selectionStart || input.value.length;
+      const end = input.selectionEnd || input.value.length;
+      input.value = input.value.substring(0, start) + symbol + input.value.substring(end);
+      input.focus();
+      input.setSelectionRange(start + 1, start + 1);
+    }
+
+    function compressImage(file, maxWidth = 850, quality = 0.65) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement('canvas');
+            let width = img.width;
+            let height = img.height;
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = event.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleImageSelect(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      showToast('جاري معالجة الصور...');
+      for (const file of files) {
+        if (currentTempPhotos.length >= 6) {
+          showToast('الحد الأقصى 6 صور للمهمة الواحدة');
+          break;
+        }
+        const compressed = await compressImage(file);
+        currentTempPhotos.push(compressed);
+      }
+      e.target.value = '';
+      renderTempPreviews();
+    }
+
+    function renderTempPreviews() {
+      const grid = document.getElementById('empPreviewGrid');
+      grid.innerHTML = currentTempPhotos.map((src, idx) => `
+        <div class="preview-item">
+          <img src="${src}" onclick="openImageModal('${src}')" />
+          <button type="button" class="remove-img" onclick="removeTempPhoto(${idx})">×</button>
+        </div>
+      `).join('');
+    }
+
+    function removeTempPhoto(idx) {
+      currentTempPhotos.splice(idx, 1);
+      renderTempPreviews();
+    }
+
+    function getTypeStyleKey(type) {
+      if (type === 'زيرا') return 'zera';
+      if (type === 'عائق') return 'obstacle';
+      return 'tech';
+    }
+
+    function getTypeBadgeClass(type) {
+      if (type === 'زيرا') return 'badge-green';
+      if (type === 'عائق') return 'badge-red';
+      return 'badge-blue';
+    }
+
+    async function handleAddTaskByEmployee(e) {
+      e.preventDefault();
+      let session = null;
+      try { session = JSON.parse(safeGetStorage(STORAGE_KEYS.SESSION) || 'null'); } catch {}
+      if (!session || !session.empId) return;
+
+      const emp = getEmployees().find(x => x.id === session.empId);
+      if (!emp) return;
+
+      const taskType = document.getElementById('empTaskType').value;
+      const validTypes = ['تقني', 'زيرا', 'عائق'];
+      if (!validTypes.includes(taskType)) {
+        showToast('نوع المهمة غير مسموح به');
+        return;
+      }
+
+      const taskNum = document.getElementById('empTaskNumber').value.trim();
+      const subNum = document.getElementById('empSubNumber').value.trim();
+      if (!taskNum || !subNum) return;
+
+      const btn = document.getElementById('empSubmitBtn');
+      btn.disabled = true;
+
+      const now = new Date();
+      const timeStr = formatTime12Hour(now);
+
+      const newTask = {
+        id: 'T_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        timestamp: now.getTime(),
+        date: getTodayISO(),
+        time: timeStr,
+        empId: emp.id,
+        empName: emp.name,
+        empCity: emp.city || '',
+        taskType: taskType,
+        taskNumber: taskNum,
+        subNumber: subNum,
+        photos: [...currentTempPhotos]
+      };
+
+      const tasks = getTasks();
+      tasks.unshift(newTask);
+      saveTasksLocal(tasks);
+
+      const sentToCloud = await cloudPush(`tasks/${newTask.id}`, newTask);
+
+      document.getElementById('empTaskNumber').value = '';
+      document.getElementById('empSubNumber').value = '';
+      currentTempPhotos = [];
+      renderTempPreviews();
+      renderEmployeeTodayTasks(emp.id);
+      btn.disabled = false;
+
+      if (sentToCloud) {
+        showToast('تم حفظ المهمة وإرسالها للأدمن فوراً');
+      } else {
+        showToast('تم حفظ المهمة محلياً (اضبط الربط السحابي للإرسال الفوري)');
+      }
+    }
+
+    function renderEmployeeTodayTasks(empId) {
+      const today = getTodayISO();
+      const myTasks = getTasks().filter(t => t.empId === empId && t.date === today);
+      document.getElementById('empTodayCount').textContent = `${myTasks.length} مهام`;
+
+      const container = document.getElementById('empTodayTasksList');
+      if (!myTasks.length) {
+        container.innerHTML = '<p style="text-align:center; color:var(--muted); padding:16px 0;">لم تقم بتسجيل أي مهام اليوم بعد.</p>';
+        return;
+      }
+
+      container.innerHTML = myTasks.map(t => `
+        <div class="task-item type-${getTypeStyleKey(t.taskType)}">
+          <div class="task-header">
+            <div>
+              <span class="badge ${getTypeBadgeClass(t.taskType)}">${escapeHTML(t.taskType || 'تقني')}</span>
+              <span class="badge badge-blue">الوقت: ${escapeHTML(t.time)}</span>
+            </div>
+            <span style="font-size:0.78rem; color:var(--muted);">${t.photos ? t.photos.length : 0} صور</span>
+          </div>
+          <div class="task-codes">
+            <div class="code-box">
+              <span>رقم المهمة</span>
+              <strong>${escapeHTML(t.taskNumber)}</strong>
+            </div>
+            <div class="code-box">
+              <span>رقم الاشتراك</span>
+              <strong>${escapeHTML(t.subNumber)}</strong>
+            </div>
+          </div>
+          ${t.photos && t.photos.length ? `
+            <div class="preview-grid">
+              ${t.photos.map(p => `<div class="preview-item"><img src="${p}" onclick="openImageModal('${p}')" /></div>`).join('')}
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function setupAdminDashboard() {
+      updateSoundButtonUI();
+      updateNewTasksAlertUI();
+      document.getElementById('adminHeaderTitle').textContent = `لوحة تحكم الإدارة (${getAdminUser()})`;
+      document.getElementById('adminDatePicker').value = getTodayISO();
+      document.getElementById('cloudDbUrlInput').value = getCloudDbUrl();
+      document.getElementById('newAdminUserInput').value = getAdminUser();
+      const subEl = document.getElementById('adminSyncStatus');
+      subEl.textContent = getCloudDbUrl()
+        ? 'متصل بالمزامنة الفورية (نظام 12 ساعة)'
+        : 'وضع محلي - أضف رابط السحابة من الإعدادات للوصول الفوري';
+
+      switchAdminTab('tasks');
+      populateAdminEmpFilter();
+      renderAdminTasks();
+      renderAdminEmployees();
+    }
+
+    function switchAdminTab(tab) {
+      document.getElementById('adminTasksTab').classList.toggle('hidden', tab !== 'tasks');
+      document.getElementById('adminEmployeesTab').classList.toggle('hidden', tab !== 'employees');
+      document.getElementById('adminSettingsTab').classList.toggle('hidden', tab !== 'settings');
+
+      document.getElementById('navTasksBtn').classList.toggle('active', tab === 'tasks');
+      document.getElementById('navEmpsBtn').classList.toggle('active', tab === 'employees');
+      document.getElementById('navSettingsBtn').classList.toggle('active', tab === 'settings');
+
+      if (tab === 'tasks') {
+        populateAdminEmpFilter();
+        renderAdminTasks();
+      } else if (tab === 'employees') {
+        renderAdminEmployees();
+      }
+    }
+
+    function changeAdminDate(delta) {
+      const picker = document.getElementById('adminDatePicker');
+      const current = new Date(picker.value || getTodayISO());
+      current.setDate(current.getDate() + delta);
+      picker.value = current.toISOString().split('T')[0];
+      renderAdminTasks();
+    }
+
+    function populateAdminEmpFilter() {
+      const select = document.getElementById('adminFilterEmp');
+      const currentVal = select.value || 'ALL';
+      const emps = getEmployees();
+      select.innerHTML = '<option value="ALL">جميع الموظفين</option>' +
+        emps.map(e => `<option value="${e.id}">${escapeHTML(e.name)}</option>`).join('');
+      select.value = currentVal;
+    }
+
+    function getFilteredAdminTasks() {
+      const selectedDate = document.getElementById('adminDatePicker').value || getTodayISO();
+      const empFilter = document.getElementById('adminFilterEmp').value;
+      const typeFilter = document.getElementById('adminFilterType').value;
+      const query = document.getElementById('adminSearchInput').value.trim().toLowerCase();
+
+      const allDayTasks = getTasks().filter(t => t.date === selectedDate);
+      const filtered = allDayTasks.filter(t => {
+        const matchEmp = empFilter === 'ALL' || t.empId === empFilter;
+        const matchType = typeFilter === 'ALL' || (t.taskType || 'تقني') === typeFilter;
+        const matchQuery = !query ||
+          t.taskNumber.toLowerCase().includes(query) ||
+          t.subNumber.toLowerCase().includes(query) ||
+          t.empName.toLowerCase().includes(query) ||
+          (t.empCity || '').toLowerCase().includes(query);
+        return matchEmp && matchType && matchQuery;
+      });
+
+      return { selectedDate, allDayTasks, filtered };
+    }
+
+    function renderAdminTasks() {
+      const { allDayTasks, filtered } = getFilteredAdminTasks();
+      const uniqueEmps = new Set(allDayTasks.map(t => t.empId));
+
+      document.getElementById('statTotalTasks').textContent = allDayTasks.length;
+      document.getElementById('statActiveEmps').textContent = uniqueEmps.size;
+      document.getElementById('statNewIncoming').textContent = freshIncomingTaskIds.size;
+
+      const listEl = document.getElementById('adminTasksList');
+      if (!filtered.length) {
+        listEl.innerHTML = '<p style="text-align:center; color:var(--muted); padding:20px 0;">لا توجد مهام مسجلة لهذا التاريخ.</p>';
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(t => {
+        const isFresh = freshIncomingTaskIds.has(t.id);
+        return `
+          <div class="task-item type-${getTypeStyleKey(t.taskType)} ${isFresh ? 'fresh-task' : ''}">
+            <div class="task-header">
+              <div>
+                <strong style="font-size:0.98rem;">${escapeHTML(t.empName)}</strong>
+                <span class="badge ${getTypeBadgeClass(t.taskType)}">${escapeHTML(t.taskType || 'تقني')}</span>
+                ${isFresh ? '<span class="badge badge-amber">جديد</span>' : ''}
+                <div style="font-size:0.75rem; color:var(--muted); margin-top:3px;">
+                  هوية: ${escapeHTML(t.empId)}${t.empCity ? ' | المدينة: ' + escapeHTML(t.empCity) : ''} | الوقت: ${escapeHTML(t.time)}
+                </div>
+              </div>
+              <button type="button" class="btn btn-danger btn-sm" onclick="deleteTask('${t.id}')">حذف</button>
+            </div>
+            <div class="task-codes">
+              <div class="code-box">
+                <span>رقم المهمة</span>
+                <strong>${escapeHTML(t.taskNumber)}</strong>
+              </div>
+              <div class="code-box">
+                <span>رقم الاشتراك</span>
+                <strong>${escapeHTML(t.subNumber)}</strong>
+              </div>
+            </div>
+            ${t.photos && t.photos.length ? `
+              <div class="preview-grid">
+                ${t.photos.map(p => `<div class="preview-item"><img src="${p}" onclick="openImageModal('${p}')" /></div>`).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function deleteTask(taskId) {
+      if (!confirm('هل أنت متأكد من حذف هذه المهمة؟')) return;
+      freshIncomingTaskIds.delete(taskId);
+      knownTaskIds.delete(taskId);
+      updateNewTasksAlertUI();
+
+      const updated = getTasks().filter(t => t.id !== taskId);
+      saveTasksLocal(updated);
+      const dbUrl = getCloudDbUrl();
+      if (dbUrl) {
+        try { await fetch(`${dbUrl}/tasks/${taskId}.json`, { method: 'DELETE' }); } catch {}
+      }
+      renderAdminTasks();
+      showToast('تم حذف المهمة');
+    }
+
+    async function handleSaveEmployee(e) {
+      e.preventDefault();
+      const originalId = document.getElementById('editEmpOriginalId').value;
+      const name = document.getElementById('newEmpName').value.trim();
+      const id = document.getElementById('newEmpId').value.trim();
+      const password = document.getElementById('newEmpPass').value.trim();
+      const city = document.getElementById('newEmpCity').value.trim();
+
+      let emps = getEmployees();
+
+      if (originalId) {
+        if (id !== originalId && emps.some(x => x.id === id)) {
+          showToast('رقم الهوية مسجل لموظف آخر بالفعل');
+          return;
+        }
+        emps = emps.map(emp => emp.id === originalId ? { ...emp, name, id, password, city } : emp);
+        if (id !== originalId && getCloudDbUrl()) {
+          try { await fetch(`${getCloudDbUrl()}/employees/${originalId}.json`, { method: 'DELETE' }); } catch {}
+        }
+        showToast('تم تحديث بيانات الموظف');
+      } else {
+        if (emps.some(x => x.id === id)) {
+          showToast('رقم الهوية مسجل مسبقاً');
+          return;
+        }
+        emps.push({ id, name, password, city, active: true });
+        showToast('تمت إضافة الموظف بنجاح');
+      }
+
+      saveEmployeesLocal(emps);
+      const savedEmp = emps.find(x => x.id === id);
+      if (savedEmp) await cloudPush(`employees/${id}`, savedEmp);
+
+      resetEmpForm();
+      renderAdminEmployees();
+    }
+
+    function editEmployee(id) {
+      const emp = getEmployees().find(x => x.id === id);
+      if (!emp) return;
+      document.getElementById('editEmpOriginalId').value = emp.id;
+      document.getElementById('newEmpName').value = emp.name;
+      document.getElementById('newEmpId').value = emp.id;
+      document.getElementById('newEmpPass').value = emp.password;
+      document.getElementById('newEmpCity').value = emp.city || '';
+      document.getElementById('empFormTitle').textContent = 'تعديل بيانات الموظف';
+      document.getElementById('saveEmpBtn').textContent = 'حفظ التعديلات';
+      document.getElementById('cancelEditEmpBtn').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function resetEmpForm() {
+      document.getElementById('adminEmpForm').reset();
+      document.getElementById('editEmpOriginalId').value = '';
+      document.getElementById('empFormTitle').textContent = 'إضافة موظف ميدان جديد';
+      document.getElementById('saveEmpBtn').textContent = 'حفظ بيانات الموظف';
+      document.getElementById('cancelEditEmpBtn').classList.add('hidden');
+    }
+
+    async function toggleEmpStatus(id) {
+      let updatedEmp = null;
+      const emps = getEmployees().map(emp => {
+        if (emp.id === id) {
+          updatedEmp = { ...emp, active: emp.active === false };
+          return updatedEmp;
+        }
+        return emp;
+      });
+      saveEmployeesLocal(emps);
+      if (updatedEmp) await cloudPush(`employees/${id}`, updatedEmp);
+      renderAdminEmployees();
+      showToast('تم تحديث حالة الحساب');
+    }
+
+    async function deleteEmployee(id) {
+      if (!confirm('حذف الموظف سيمنعه من الدخول مستقبلاً. هل تريد المتابعة؟')) return;
+      const emps = getEmployees().filter(x => x.id !== id);
+      saveEmployeesLocal(emps);
+      if (getCloudDbUrl()) {
+        try { await fetch(`${getCloudDbUrl()}/employees/${id}.json`, { method: 'DELETE' }); } catch {}
+      }
+      renderAdminEmployees();
+      showToast('تم حذف الموظف');
+    }
+
+    function copyEmpCredentials(id) {
+      const emp = getEmployees().find(x => x.id === id);
+      if (!emp) return;
+      const text = `بيانات الدخول لتطبيق المهام الميدانية:\nالاسم: ${emp.name}\nرقم الهوية: ${emp.id}\nكلمة المرور: ${emp.password}${emp.city ? '\nالمدينة: ' + emp.city : ''}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('تم نسخ بيانات الدخول للمشاركة')).catch(() => showToast('تعذر النسخ التلقائي'));
+      } else {
+        showToast('تعذر النسخ التلقائي على هذا الجهاز');
+      }
+    }
+
+    function renderAdminEmployees() {
+      const emps = getEmployees();
+      document.getElementById('totalEmpsBadge').textContent = `${emps.length} موظفين`;
+      const container = document.getElementById('adminEmployeesList');
+
+      if (!emps.length) {
+        container.innerHTML = '<p style="text-align:center; color:var(--muted); padding:16px 0;">لا يوجد موظفون مسجلون حالياً.</p>';
+        return;
+      }
+
+      container.innerHTML = emps.map(emp => `
+        <div class="emp-row">
+          <div>
+            <strong>${escapeHTML(emp.name)}</strong>
+            <span class="badge ${emp.active === false ? 'badge-red' : 'badge-green'}">${emp.active === false ? 'موقوف' : 'نشط'}</span>
+            <div style="font-size:0.8rem; color:var(--muted); margin-top:3px;">
+              الهوية: <b dir="ltr">${escapeHTML(emp.id)}</b> | الرمز: <b dir="ltr">${escapeHTML(emp.password)}</b>
+              ${emp.city ? ` | المدينة: ${escapeHTML(emp.city)}` : ''}
+            </div>
+          </div>
+          <div class="emp-actions">
+            <button type="button" class="btn btn-primary btn-sm" onclick="copyEmpCredentials('${emp.id}')">نسخ الدخول</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="editEmployee('${emp.id}')">تعديل</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="toggleEmpStatus('${emp.id}')">${emp.active === false ? 'تفعيل' : 'إيقاف'}</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteEmployee('${emp.id}')">حذف</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function handleSaveCloudUrl(e) {
+      e.preventDefault();
+      const url = document.getElementById('cloudDbUrlInput').value.trim().replace(/\/+$/, '');
+      safeSetStorage(STORAGE_KEYS.CLOUD_URL, url);
+      if (url) {
+        const emps = getEmployees();
+        for (const emp of emps) {
+          await cloudPush(`employees/${emp.id}`, emp);
+        }
+        const tasks = getTasks();
+        for (const task of tasks) {
+          await cloudPush(`tasks/${task.id}`, task);
+        }
+        knownTaskIds = new Set(tasks.map(t => t.id));
+        freshIncomingTaskIds.clear();
+        isFirstAdminLoad = false;
+        await cloudPullAll(false);
+        startLiveSync();
+        showToast('تم تفعيل المزامنة الفورية مع السحابة');
+      } else {
+        stopLiveSync();
+        showToast('تم إيقاف الربط السحابي');
+      }
+      setupAdminDashboard();
+    }
+
+    function exportDayToExcel() {
+      const { selectedDate, filtered } = getFilteredAdminTasks();
+      if (!filtered.length) {
+        showToast('لا توجد مهام لتصديرها في هذا اليوم');
+        return;
+      }
+
+      const techCount = filtered.filter(t => (t.taskType || 'تقني') === 'تقني').length;
+      const zeraCount = filtered.filter(t => t.taskType === 'زيرا').length;
+      const obstacleCount = filtered.filter(t => t.taskType === 'عائق').length;
+      const totalPhotos = filtered.reduce((acc, t) => acc + (t.photos ? t.photos.length : 0), 0);
+
+      const rowsHtml = filtered.map((t, idx) => {
+        const photosCount = t.photos ? t.photos.length : 0;
+        const bgRow = idx % 2 === 1 ? '#f8fafc' : '#ffffff';
+        return `
+          <tr style="background:${bgRow};">
+            <td style="border:1px solid #cbd5e1; padding:8px; text-align:center; mso-number-format:'@';">${idx + 1}</td>
+            <td style="border:1px solid #cbd5e1; padding:8px; text-align:center; mso-number-format:'@';">${escapeHTML(t.date)}</td>
+            <td style="border:1px solid #cbd5e1; padding:8px; text-align:center; mso-number-format:'@';">${escapeHTML(t.time)}</td>
+            <td style="border:1px solid #cbd5e1; padding:8px; text-align:right; mso-number-format:'@';">${escapeHTML(t.empName)}</td>
+            <td style="border:1px solid #cbd5e1; padding:8px; text-align:center; mso-number-format:'@';">${escapeHTML(t.empId)}</td>
+            <td style="border:1px solid #cbd5e1; padding:8px; text-align:center; mso-number-format:'@';">${escapeHTML(t.empCity || '-')}</td>
+            <td style="border:1px solid #cbd5e1; padding:8px; text-align:center; mso-number-format:'@';">${escapeHTML(t.taskType || 'تقني')}</td>
+            <td style="border:1px solid #cbd5e1; padding:8px; text-align:left; direction:ltr; mso-number-format:'@';">${escapeHTML(t.taskNumber)}</td>
+            <td style="border:1px solid #cbd5e1; padding:8px; text-align:left; direction:ltr; mso-number-format:'@';">${escapeHTML(t.subNumber)}</td>
+            <td style="border:1px solid #cbd5e1; padding:8px; text-align:center; mso-number-format:'0';">${photosCount}</td>
+          </tr>
+        `;
+      }).join('');
+
+      const excelDoc = `
+        <html xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40">
+        <head>
+          <meta charset="UTF-8" />
+          <!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>المهام الميدانية</x:Name><x:WorksheetOptions><x:DisplayRightToLeft/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
+          <style>
+            body { font-family: 'Tajawal', Arial, sans-serif; direction: rtl; }
+            table { border-collapse: collapse; width: 100%; }
+            th { background-color: #0f172a; color: #ffffff; border: 1px solid #0f172a; padding: 10px; font-weight: bold; }
+          </style>
+        </head>
+        <body dir="rtl">
+          <table dir="rtl">
+            <thead>
+              <tr>
+                <th colspan="10" style="background:#0284c7; color:#ffffff; font-size:15px; padding:12px; border:1px solid #0284c7;">
+                  تقرير المهام الميدانية الكامل — تاريخ ${escapeHTML(selectedDate)}
+                </th>
+              </tr>
+              <tr>
+                <th colspan="10" style="background:#f1f5f9; color:#0f172a; font-size:12px; padding:8px; border:1px solid #cbd5e1; text-align:right;">
+                  الإجمالي: ${filtered.length} مهمة | تقني: ${techCount} | زيرا: ${zeraCount} | عائق: ${obstacleCount} | إجمالي الصور: ${totalPhotos}
+                </th>
+              </tr>
+              <tr>
+                <th>م</th>
+                <th>التاريخ</th>
+                <th>الوقت (12 ساعة)</th>
+                <th>اسم الموظف</th>
+                <th>رقم الهوية / الإقامة</th>
+                <th>المدينة</th>
+                <th>نوع المهمة</th>
+                <th>رقم المهمة</th>
+                <th>رقم الاشتراك</th>
+                <th>عدد الصور</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rowsHtml}
+            </tbody>
+            <tfoot>
+              <tr style="background:#e2e8f0; font-weight:bold;">
+                <td colspan="9" style="border:1px solid #cbd5e1; padding:9px; text-align:right;">المجموع الكلي</td>
+                <td style="border:1px solid #cbd5e1; padding:9px; text-align:center;">${totalPhotos}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </body>
+        </html>
+      `;
+
+      const blob = new Blob(['\uFEFF' + excelDoc], { type: 'application/vnd.ms-excel;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `مهام_الميدان_${selectedDate}.xls`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف Excel كامل ومنسق');
+    }
+
+    function copyWhatsAppSummary() {
+      const { selectedDate, filtered } = getFilteredAdminTasks();
+      if (!filtered.length) {
+        showToast('لا توجد مهام لنسخها');
+        return;
+      }
+
+      let msg = `*تقرير المهام الميدانية ليوم ${selectedDate}*\n`;
+      msg += `إجمالي المهام: ${filtered.length}\n--------------------\n`;
+      filtered.forEach((t, i) => {
+        msg += `${i + 1}. *${t.empName}* (${t.taskType || 'تقني'})\n`;
+        if (t.empCity) msg += `   • المدينة: ${t.empCity}\n`;
+        msg += `   • رقم المهمة: ${t.taskNumber}\n   • رقم الاشتراك: ${t.subNumber}\n   • الوقت: ${t.time} (الصور: ${t.photos ? t.photos.length : 0})\n`;
+      });
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(msg).then(() => showToast('تم نسخ ملخص واتساب بنجاح')).catch(() => showToast('تعذر النسخ التلقائي'));
+      } else {
+        showToast('تعذر النسخ التلقائي على هذا الجهاز');
+      }
+    }
+
+    function handleChangeAdminCredentials(e) {
+      e.preventDefault();
+      const newUser = document.getElementById('newAdminUserInput').value.trim();
+      const newPass = document.getElementById('newAdminPassInput').value.trim();
+      if (!newUser) {
+        showToast('يرجى إدخال اسم المستخدم');
+        return;
+      }
+      if (newPass.length < 4) {
+        showToast('كلمة المرور قصيرة جداً');
+        return;
+      }
+      safeSetStorage(STORAGE_KEYS.ADMIN_USER, newUser);
+      safeSetStorage(STORAGE_KEYS.ADMIN_PASS, newPass);
+      document.getElementById('newAdminPassInput').value = '';
+      document.getElementById('loginAdminUser').value = newUser;
+      document.getElementById('adminHeaderTitle').textContent = `لوحة تحكم الإدارة (${newUser})`;
+      showToast('تم تحديث اسم المستخدم وكلمة المرور بنجاح');
+    }
+
+    function exportBackupJSON() {
+      const data = {
+        adminUser: getAdminUser(),
+        adminPass: getAdminPass(),
+        employees: getEmployees(),
+        tasks: getTasks(),
+        exportedAt: new Date().toISOString()
+      };
+      const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `نسخة_المهام_الميدانية_${getTodayISO()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    async function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (ev) => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (data.employees) {
+            saveEmployeesLocal(data.employees);
+            for (const emp of data.employees) {
+              await cloudPush(`employees/${emp.id}`, emp);
+            }
+          }
+          if (data.tasks) {
+            saveTasksLocal(data.tasks);
+            for (const task of data.tasks) {
+              await cloudPush(`tasks/${task.id}`, task);
+            }
+          }
+          if (data.adminUser) safeSetStorage(STORAGE_KEYS.ADMIN_USER, String(data.adminUser).trim());
+          if (data.adminPass) safeSetStorage(STORAGE_KEYS.ADMIN_PASS, data.adminPass);
+          showToast('تمت استعادة النسخة الاحتياطية بنجاح');
+          setupAdminDashboard();
+        } catch {
+          showToast('ملف النسخة الاحتياطية غير صالح');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openImageModal(src) {
+      document.getElementById('modalImg').src = src;
+      document.getElementById('imageModal').classList.remove('hidden');
+    }
+
+    function closeImageModal() {
+      document.getElementById('imageModal').classList.add('hidden');
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
