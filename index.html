@@ -249,21 +249,6 @@
       letter-spacing: 0.5px;
     }
 
-    .hint-box {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
     /* Symbol Quick Bar */
     .symbol-bar {
       display: flex;
@@ -601,30 +586,26 @@
         <button type="button" id="tabAdminLogin" class="role-tab" onclick="switchLoginRole('admin')">دخول الإدارة (أدمن)</button>
       </div>
 
-      <form id="employeeLoginForm" onsubmit="handleEmployeeLogin(event)">
+      <form id="employeeLoginForm" autocomplete="off" onsubmit="handleEmployeeLogin(event)">
         <div class="form-group">
           <label>رقم الهوية / الإقامة</label>
-          <input type="text" id="loginEmpId" class="ltr-input" inputmode="numeric" placeholder="أدخل رقم الهوية" required />
+          <input type="text" id="loginEmpId" class="ltr-input" inputmode="numeric" autocomplete="off" placeholder="أدخل رقم الهوية" required />
         </div>
         <div class="form-group">
           <label>كلمة المرور</label>
-          <input type="password" id="loginEmpPass" class="ltr-input" placeholder="••••••••" required />
+          <input type="password" id="loginEmpPass" class="ltr-input" autocomplete="new-password" placeholder="••••••••" required />
         </div>
         <button type="submit" class="btn btn-primary">تسجيل الدخول</button>
       </form>
 
-      <form id="adminLoginForm" class="hidden" onsubmit="handleAdminLogin(event)">
+      <form id="adminLoginForm" class="hidden" autocomplete="off" onsubmit="handleAdminLogin(event)">
         <div class="form-group">
           <label>اسم المستخدم</label>
-          <input type="text" id="loginAdminUser" class="ltr-input" value="admin" placeholder="admin" required />
+          <input type="text" id="loginAdminUser" class="ltr-input" autocomplete="off" placeholder="أدخل اسم مستخدم الإدارة" required />
         </div>
         <div class="form-group">
           <label>كلمة مرور الإدارة</label>
-          <input type="password" id="loginAdminPass" class="ltr-input" value="admin1234" placeholder="أدخل كلمة مرور الأدمن" required />
-        </div>
-        <div class="hint-box">
-          <span>الافتراضي: <b>admin</b> / <b>admin1234</b></span>
-          <button type="button" class="btn btn-outline btn-sm" onclick="fillDefaultAdminCredentials()">تعبئة تلقائية</button>
+          <input type="password" id="loginAdminPass" class="ltr-input" autocomplete="new-password" placeholder="••••••••" required />
         </div>
         <button type="submit" class="btn btn-dark">دخول لوحة التحكم</button>
       </form>
@@ -715,7 +696,7 @@
   <section id="adminView" class="hidden">
     <header class="app-header">
       <div>
-        <h1 id="adminHeaderTitle">لوحة تحكم الإدارة (admin)</h1>
+        <h1 id="adminHeaderTitle">لوحة تحكم الإدارة</h1>
         <div class="sub" id="adminSyncStatus">إدارة الموظفين ومتابعة المهام اليومية (نظام 12 ساعة)</div>
       </div>
       <div class="header-actions">
@@ -846,11 +827,11 @@
           <form onsubmit="handleChangeAdminCredentials(event)">
             <div class="form-group">
               <label>اسم مستخدم الأدمن</label>
-              <input type="text" id="newAdminUserInput" class="ltr-input" placeholder="admin" required />
+              <input type="text" id="newAdminUserInput" class="ltr-input" placeholder="أدخل اسم مستخدم الإدارة" required />
             </div>
             <div class="form-group">
               <label>كلمة المرور الجديدة للإدارة</label>
-              <input type="text" id="newAdminPassInput" class="ltr-input" placeholder="أدخل كلمة مرور قوية" required />
+              <input type="password" id="newAdminPassInput" class="ltr-input" placeholder="أدخل كلمة مرور قوية" required />
             </div>
             <button type="submit" class="btn btn-dark">تحديث بيانات الدخول</button>
           </form>
@@ -984,10 +965,15 @@
       return (safeGetStorage(STORAGE_KEYS.ADMIN_PASS) || 'admin1234').trim();
     }
 
-    function fillDefaultAdminCredentials() {
-      document.getElementById('loginAdminUser').value = 'admin';
-      document.getElementById('loginAdminPass').value = 'admin1234';
-      showToast('تمت تعبئة بيانات الأدمن الافتراضية');
+    function clearLoginInputs() {
+      const empId = document.getElementById('loginEmpId');
+      const empPass = document.getElementById('loginEmpPass');
+      const adminUser = document.getElementById('loginAdminUser');
+      const adminPass = document.getElementById('loginAdminPass');
+      if (empId) empId.value = '';
+      if (empPass) empPass.value = '';
+      if (adminUser) adminUser.value = '';
+      if (adminPass) adminPass.value = '';
     }
 
     function getEmployees() {
@@ -1162,12 +1148,7 @@
       document.getElementById('tabAdminLogin').classList.toggle('active', role === 'admin');
       document.getElementById('employeeLoginForm').classList.toggle('hidden', role !== 'employee');
       document.getElementById('adminLoginForm').classList.toggle('hidden', role !== 'admin');
-      if (role === 'admin') {
-        const uInput = document.getElementById('loginAdminUser');
-        const pInput = document.getElementById('loginAdminPass');
-        if (!uInput.value.trim()) uInput.value = getAdminUser();
-        if (!pInput.value.trim()) pInput.value = getAdminPass();
-      }
+      clearLoginInputs();
     }
 
     async function handleEmployeeLogin(e) {
@@ -1187,11 +1168,13 @@
         return;
       }
 
+      clearLoginInputs();
       safeSetStorage(STORAGE_KEYS.SESSION, JSON.stringify({ role: 'employee', empId: emp.id }));
       initApp();
     }
 
     function openAdminPanelDirectly(userName = getAdminUser()) {
+      clearLoginInputs();
       safeSetStorage(STORAGE_KEYS.SESSION, JSON.stringify({ role: 'admin', adminUser: userName }));
       knownTaskIds = new Set(getTasks().map(t => t.id));
       isFirstAdminLoad = false;
@@ -1230,14 +1213,12 @@
       freshIncomingTaskIds.clear();
       safeRemoveStorage(STORAGE_KEYS.SESSION);
       currentTempPhotos = [];
-      document.getElementById('loginEmpId').value = '';
-      document.getElementById('loginEmpPass').value = '';
-      document.getElementById('loginAdminUser').value = getAdminUser();
-      document.getElementById('loginAdminPass').value = getAdminPass();
+      clearLoginInputs();
       showLoginScreen();
     }
 
     function showLoginScreen() {
+      clearLoginInputs();
       document.getElementById('employeeView').classList.add('hidden');
       document.getElementById('adminView').classList.add('hidden');
       document.getElementById('loginView').classList.remove('hidden');
@@ -1255,8 +1236,7 @@
         loginView.classList.add('hidden');
 
         if (!sessionRaw) {
-          document.getElementById('loginAdminUser').value = getAdminUser();
-          document.getElementById('loginAdminPass').value = getAdminPass();
+          clearLoginInputs();
           loginView.classList.remove('hidden');
           return;
         }
@@ -1266,6 +1246,7 @@
           session = JSON.parse(sessionRaw);
         } catch {
           safeRemoveStorage(STORAGE_KEYS.SESSION);
+          clearLoginInputs();
           loginView.classList.remove('hidden');
           return;
         }
@@ -1289,6 +1270,7 @@
           adminView.classList.remove('hidden');
           setupAdminDashboard();
         } else {
+          clearLoginInputs();
           loginView.classList.remove('hidden');
         }
       } catch {
@@ -1903,7 +1885,6 @@
       safeSetStorage(STORAGE_KEYS.ADMIN_USER, newUser);
       safeSetStorage(STORAGE_KEYS.ADMIN_PASS, newPass);
       document.getElementById('newAdminPassInput').value = '';
-      document.getElementById('loginAdminUser').value = newUser;
       document.getElementById('adminHeaderTitle').textContent = `لوحة تحكم الإدارة (${newUser})`;
       showToast('تم تحديث اسم المستخدم وكلمة المرور بنجاح');
     }
